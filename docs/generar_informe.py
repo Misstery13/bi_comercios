@@ -22,7 +22,7 @@ from src.config import ARTIFACTS, DB  # noqa: E402
 # --- Completar antes de entregar ---
 INTEGRANTES = '[Completar nombres del equipo]'
 VIDEO = '[Completar enlace público del video]'
-REPOSITORIO = '[Completar enlace del repositorio]'
+REPOSITORIO = 'https://github.com/Misstery13/bi_comercios'
 
 OUT = ROOT / 'docs' / 'informe_tecnico.pdf'
 FIGS = ROOT / 'docs' / 'figuras'
