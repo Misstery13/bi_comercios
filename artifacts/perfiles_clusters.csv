@@ -1,0 +1,3 @@
+cluster,has_name,has_opening_hours,has_website,has_phone,has_address,tags_count,n,categoria_dominante,pct_categoria_dominante,ciudad_dominante,pct_ciudad_dominante
+0,0.934,0.116,0.0,0.0,0.515,4.211,14614,restaurant,0.35,Quito,0.51
+1,0.988,0.681,0.391,0.862,0.829,8.655,727,restaurant,0.487,Quito,0.521

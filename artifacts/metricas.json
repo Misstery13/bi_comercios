@@ -1,0 +1,35 @@
+{
+  "n_records": 15341,
+  "n_clusters": 2,
+  "silhouette": 0.6059435500119501,
+  "davies_bouldin": 1.091819256638591,
+  "all_k": [
+    {
+      "k": 2,
+      "silhouette": 0.6059435500119501,
+      "davies_bouldin": 1.091819256638591
+    },
+    {
+      "k": 3,
+      "silhouette": 0.2767979820483952,
+      "davies_bouldin": 1.390054344145519
+    },
+    {
+      "k": 4,
+      "silhouette": 0.30256863242456805,
+      "davies_bouldin": 1.0966788620089996
+    },
+    {
+      "k": 5,
+      "silhouette": 0.3476447473772394,
+      "davies_bouldin": 1.0103142808713919
+    },
+    {
+      "k": 6,
+      "silhouette": 0.37686342484023466,
+      "davies_bouldin": 0.918082538469596
+    }
+  ],
+  "sample_size": 1500,
+  "warning": "Grupos descriptivos, no predicci\u00f3n causal ni valoraci\u00f3n de calidad."
+}
