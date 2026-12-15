@@ -35,37 +35,37 @@ selected = data[data.city.isin(cities)]
 col1, col2 = st.columns(2)
 with col1:
     st.plotly_chart(px.bar(selected.groupby('category').size().reset_index(name='n').sort_values('n'),
-                           x='n', y='category', orientation='h', title='Establecimientos por categoría'), use_container_width=True)
+                           x='n', y='category', orientation='h', title='Establecimientos por categoría'), width='stretch')
 with col2:
     st.plotly_chart(px.bar(selected.groupby('city').size().reset_index(name='n'),
-                           x='city', y='n', title='Registros por ciudad'), use_container_width=True)
+                           x='city', y='n', title='Registros por ciudad'), width='stretch')
 st.subheader('Distribución geográfica')
 st.map(selected[['lat','lon']].rename(columns={'lat':'latitude', 'lon':'longitude'}))
 st.subheader('Calidad de información')
 cols = ['has_name','has_opening_hours','has_website','has_phone','has_address']
 quality = (selected[cols].mean() * 100).round(1).rename_axis('Campo').reset_index(name='Porcentaje presente')
 q1, q2 = st.columns([1, 2])
-q1.dataframe(quality, hide_index=True, use_container_width=True)
+q1.dataframe(quality, hide_index=True, width='stretch')
 by_cat = (selected.groupby('category')[cols].mean() * 100).round(1)
 q2.plotly_chart(px.imshow(by_cat, text_auto=True, aspect='auto', color_continuous_scale='Blues',
-                          title='% de comercios con cada campo, por categoría'), use_container_width=True)
+                          title='% de comercios con cada campo, por categoría'), width='stretch')
 st.subheader('Historial de actualizaciones')
 trend = runs.sort_values('id').melt(id_vars=['id', 'captured_at'], value_vars=['valid_count', 'new_count', 'updated_count'],
                                     var_name='indicador', value_name='registros')
 st.plotly_chart(px.bar(trend, x='id', y='registros', color='indicador', barmode='group',
-                       title='Registros válidos, nuevos y actualizados por corrida del worker'), use_container_width=True)
-st.dataframe(runs[['id','captured_at','status','raw_count','valid_count','new_count','updated_count','message']], hide_index=True, use_container_width=True)
+                       title='Registros válidos, nuevos y actualizados por corrida del worker'), width='stretch')
+st.dataframe(runs[['id','captured_at','status','raw_count','valid_count','new_count','updated_count','message']], hide_index=True, width='stretch')
 if len(train):
     st.subheader('Último entrenamiento (K-Means)')
-    st.dataframe(train, hide_index=True, use_container_width=True)
+    st.dataframe(train, hide_index=True, width='stretch')
     metrics = ARTIFACTS / 'metricas.json'
     if metrics.exists():
         all_k = pd.DataFrame(json.loads(metrics.read_text(encoding='utf-8'))['all_k'])
         m1, m2 = st.columns(2)
-        m1.plotly_chart(px.line(all_k, x='k', y='silhouette', markers=True, title='Silhouette por k (mayor es mejor)'), use_container_width=True)
-        m2.plotly_chart(px.line(all_k, x='k', y='davies_bouldin', markers=True, title='Davies-Bouldin por k (menor es mejor)'), use_container_width=True)
+        m1.plotly_chart(px.line(all_k, x='k', y='silhouette', markers=True, title='Silhouette por k (mayor es mejor)'), width='stretch')
+        m2.plotly_chart(px.line(all_k, x='k', y='davies_bouldin', markers=True, title='Davies-Bouldin por k (menor es mejor)'), width='stretch')
     profile = ARTIFACTS / 'perfiles_clusters.csv'
     if profile.exists():
         st.subheader('Perfiles de clusters')
-        st.dataframe(pd.read_csv(profile), hide_index=True, use_container_width=True)
+        st.dataframe(pd.read_csv(profile), hide_index=True, width='stretch')
 st.caption('Nota: la ausencia de etiquetas y la cobertura desigual de OSM pueden sesgar los perfiles.')

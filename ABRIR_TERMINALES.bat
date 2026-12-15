@@ -1,0 +1,4 @@
+@echo off
+rem Abre Windows Terminal con las 4 pestanas del guion: worker, dashboard, API y app.
+cd /d "%~dp0"
+wt -w new --title "1 worker" --suppressApplicationTitle -d "%~dp0." powershell -NoExit -Command ".\.venv\Scripts\Activate.ps1" ; new-tab --title "2 dashboard" --suppressApplicationTitle -d "%~dp0." powershell -NoExit -Command ".\.venv\Scripts\Activate.ps1 \; python -m streamlit run src/dashboard.py --server.headless true" ; new-tab --title "3 api" --suppressApplicationTitle -d "%~dp0." powershell -NoExit -Command ".\.venv\Scripts\Activate.ps1 \; python -m uvicorn src.api:app --host 127.0.0.1 --port 8000" ; new-tab --title "4 app" --suppressApplicationTitle -d "%~dp0." powershell -NoExit -Command ".\.venv\Scripts\Activate.ps1 \; python -m streamlit run src/app.py --server.port 8502 --server.headless true" ; focus-tab -t 0

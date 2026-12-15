@@ -7,6 +7,9 @@
 
 ## Antes de grabar (checklist)
 
+> **Atajo:** doble clic en `ABRIR_TERMINALES.bat` abre Windows Terminal con las 4 pestañas ya listas
+> (1 worker con el entorno activado; 2, 3 y 4 con dashboard, API y app corriendo). Si lo usan, salten los 4 primeros puntos.
+
 - [ ] Abrir **4 terminales PowerShell** en la carpeta del proyecto y activar el entorno en cada una:
   ```powershell
   .\.venv\Scripts\Activate.ps1

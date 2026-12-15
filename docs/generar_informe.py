@@ -20,8 +20,8 @@ sys.path.insert(0, str(ROOT))
 from src.config import ARTIFACTS, DB  # noqa: E402
 
 # --- Completar antes de entregar ---
-INTEGRANTES = '[Completar nombres del equipo]'
-VIDEO = '[Completar enlace público del video]'
+INTEGRANTES = 'Diana Melena y Jean Carlos'
+VIDEO = 'https://drive.google.com/file/d/1zm-PtG6RcvmfZDMOMHFvowI1poRfpQrN/view?usp=sharing'
 REPOSITORIO = 'https://github.com/Misstery13/bi_comercios'
 
 OUT = ROOT / 'docs' / 'informe_tecnico.pdf'
