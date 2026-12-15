@@ -1,6 +1,6 @@
 # BI: segmentación de comercios de Ecuador (proyecto académico)
 
-**Estado:** el repositorio incluye datos reales de 2 capturas (15-dic-2026 UTC), el datamart `data/datamart.sqlite` (15.341 comercios únicos), el modelo `models/kmeans_comercios.joblib` (k=2, silhouette 0,606, Davies-Bouldin 1,092) y el informe `docs/informe_tecnico.pdf`. Dashboard y app pueden abrirse sin volver a scrapear.
+**Estado:** el repositorio incluye datos reales de 3 capturas (15-dic-2026 UTC; la tercera se hizo durante el video), el datamart `data/datamart.sqlite` (15.341 comercios únicos), el modelo `models/kmeans_comercios.joblib` (k=2, silhouette 0,606, Davies-Bouldin 1,092) y el informe `docs/informe_tecnico.pdf`. Dashboard y app pueden abrirse sin volver a scrapear.
 
 ## Pregunta de negocio
 ¿Cómo agrupar establecimientos de Guayaquil, Quito y Cuenca según tipo, ciudad y completitud de su información pública para priorizar acciones de actualización de directorios y análisis de cobertura?
